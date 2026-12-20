@@ -1,0 +1,17 @@
+sinh viên viết các yêu cầu sau đây chạy đồng thời với nhau
+
+a. Hiển thị trên nhóm 8 led 7 đoạn dòng chữ 'HELLO-UTE" chạy từ trái sang phải, chạy được 3 vòng tự động đảo chiều
+
+b: LCD 20x4 hiển thị:
+
+Trang 1:
+    - Dòng 1: Nguyen Nguyen Dang Khoa - 24161099 chạy từ phải sang trái
+    - Dòng 2: Hiển thị xung ngoại (chắc là cái cảm biến đếm) đếm được từ 20 về 00, bên trái cùng của dòng, khi đếm đến 0 sẽ dừng đếm
+    - dòng 3 và 4: Hiển thị hh-mm-ss bằng số lớn (dùng timmer)
+
+Trang 2:
+    Dòng 1: như trang 1, vẫn chạy từ phải sang trái
+    DÒng 2: KHOANG CACH: XX (xx là khoảng cách đo được dùng HC-SR04)
+    Dòng 3: hh-mm-ss dùng timmer (REALTIME)
+
+chuyển trang các màn hình LCD bằng nút nhấn BT0

@@ -1,0 +1,7 @@
+s
+rclone copy ./deibai.txt "vxl:DangKhoa" --progress
+
+r
+rclone copy "vxl:DangKhoa" ./DangKhoa --progress
+
+rclone copy deibai.txt "vxl:DangKhoa" --progress

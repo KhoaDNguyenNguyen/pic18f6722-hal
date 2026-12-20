@@ -1,0 +1,192 @@
+commit 61bfbf441896eddfafc6b59f1306f666e1c1832d
+Author: Dang-Khoa N. Nguyen <khoadnguyennguyen@gmail.com>
+Date:   Fri Sep 18 15:22:49 2026 +0700
+
+    feat(display): implement SSD1306 OLED driver and image dithering converter
+    
+    - Add I2C-based SSD1306 low-level OLED driver for 128x64 displays.
+    - Implement Easy_OLED abstraction for full-frame bitmap rendering.
+    - Integrate OLED initialization into the Easy_System lifecycle.
+    - Enhance img2lcd.py with Floyd-Steinberg dithering and contrast adjustment to fix color inversion and improve monochrome rendering quality.
+
+commit e30e2c543ae6df90f35cc1c6c228cff0f7499c44
+Author: Dang-Khoa N. Nguyen <khoadnguyennguyen@gmail.com>
+Date:   Fri Sep 18 14:52:18 2026 +0700
+
+    feat(rtc): implement hardware I2C and DS1307 RTC driver
+    
+    - Create hardware I2C driver on MSSP1 with timeout protection to prevent bus stalls.
+    - Implement DS1307 driver handling BCD encode/decode and oscillator start.
+    - Fix implicit int to uint8_t conversion warning during bitwise shifts.
+    - Add Easy_RTC layer for instant fetching and setting clock.
+
+commit d722045d5106f1c4e2f4619b91dc952c1895e6ea
+Author: Dang-Khoa N. Nguyen <khoadnguyennguyen@gmail.com>
+Date:   Fri Sep 18 14:30:18 2026 +0700
+
+    chore(demo): integrate big numbers and graphic mode into main loop
+    
+    - Initialize LCD custom characters and GLCD graphic mode on boot.
+    - Render a static checkerboard pattern on the GLCD to verify extended commands.
+    - Bind rotary encoder values (0-99) to the LCD big number display for real-time visual feedback.
+
+commit 529b579c4428befc009ec0d224267d93956d7ace
+Author: Dang-Khoa N. Nguyen <khoadnguyennguyen@gmail.com>
+Date:   Fri Sep 18 14:30:18 2026 +0700
+
+    feat(screen): implement LCD big numbers and GLCD graphic mode
+    
+    - Add 'Easy_LCD_InitBigNumbers' to load custom 3x2 block segments into the LCD CGRAM.
+    - Add 'Easy_LCD_PrintBigNum' to render 0-9 large digits across two LCD rows.
+    - Introduce 'Easy_GLCD_GraphicMode' to toggle the ST7920 extended instruction set.
+    - Provide 'Easy_GLCD_DrawCheckerboard' as a hardware verification rendering utility.
+
+commit a209a88e94a1ab1a786db384d90338456404c6a1
+Author: Dang-Khoa N. Nguyen <khoadnguyennguyen@gmail.com>
+Date:   Fri Sep 18 14:30:18 2026 +0700
+
+    refactor(display): expose low-level command and data APIs
+    
+    - Remove 'static' modifier from LCD_Command, LCD_Data, GLCD_Command, and GLCD_Data.
+    - Declare these function prototypes in their respective header files.
+    - Enable higher-level abstractions to construct custom CGRAM characters and graphic renders without bypassing the HAL.
+
+commit 1a8c1a7542e93ea8b6f2d207ba45f30341b4a2f9
+Author: Dang-Khoa N. Nguyen <khoadnguyennguyen@gmail.com>
+Date:   Sun Sep 13 15:00:19 2026 +0700
+
+    feat: implement main application using high-level APIs
+    
+    Demonstrate non-blocking LED animations, hardware polling, and screen updates in the main loop.
+
+commit 3643daabef5cf2fe8638b905d549e7715bfbf56e
+Author: Dang-Khoa N. Nguyen <khoadnguyennguyen@gmail.com>
+Date:   Sun Sep 13 15:00:19 2026 +0700
+
+    refactor: expose high-level APIs via global header
+    
+    Consolidate all easy module headers into the global include for simplified integration.
+
+commit 1c55300d69796d8491a976c48bcb750584c23c72
+Author: Dang-Khoa N. Nguyen <khoadnguyennguyen@gmail.com>
+Date:   Sun Sep 13 15:00:18 2026 +0700
+
+    feat(api): add high-level wrappers for inputs and actuators
+    
+    Implement simplified polling logic for keypads, encoders, buttons, and direct toggle functions for relays and triacs.
+
+commit eca392d4424d18d93d061a8b535c25b48f3848d3
+Author: Dang-Khoa N. Nguyen <khoadnguyennguyen@gmail.com>
+Date:   Sun Sep 13 15:00:18 2026 +0700
+
+    feat(api): add formatted print wrappers for screens
+    
+    Implement printf-like formatting and coordinate-based string printing for LCD and GLCD.
+
+commit fe341a042a606d1dc08523e47d688b6bb0abec7b
+Author: Dang-Khoa N. Nguyen <khoadnguyennguyen@gmail.com>
+Date:   Sun Sep 13 15:00:18 2026 +0700
+
+    feat(api): add non-blocking wrappers for LED displays
+    
+    Implement background blinking, scrolling, and state management for discrete LEDs, 7-segment, and LED matrix.
+
+commit 5d33706c1fe7700d540da6893d99681329b6491c
+Author: Dang-Khoa N. Nguyen <khoadnguyennguyen@gmail.com>
+Date:   Sun Sep 13 15:00:18 2026 +0700
+
+    feat(api): add high-level system initialization and task runner
+    
+    Implement Easy_System_Init and Easy_System_Run to encapsulate hardware setup and background task multiplexing.
+
+commit 11685cd2f69f7bdabc31f452a13947e2232a06ee
+Author: Dang-Khoa N. Nguyen <khoadnguyennguyen@gmail.com>
+Date:   Sun Sep 13 15:00:18 2026 +0700
+
+    chore: update gitignore rules
+
+commit 872bd40046ff911728172eb515b6d646267b00f4
+Author: Dang-Khoa N. Nguyen <khoadnguyennguyen@gmail.com>
+Date:   Fri Sep 11 14:59:16 2026 +0700
+
+    docs: add README
+
+commit 4c46ee84f669e07262a7d2437a4dc0bf0395024b
+Author: Dang-Khoa N. Nguyen <khoadnguyennguyen@gmail.com>
+Date:   Fri Sep 11 14:56:17 2026 +0700
+
+    test: implement comprehensive hardware test suite
+    
+    Add interactive and automated test routines for all peripherals. Entry points for production and test builds.
+
+commit 5cb55f588f958a46cedb177cdc52b0f990195a98
+Author: Dang-Khoa N. Nguyen <khoadnguyennguyen@gmail.com>
+Date:   Fri Sep 11 14:56:17 2026 +0700
+
+    refactor: add global include header
+    
+    Consolidate all component headers into a single include file for simplified application development.
+
+commit 3501d2d32d6417b598a05ac9561ea299c9e0128b
+Author: Dang-Khoa N. Nguyen <khoadnguyennguyen@gmail.com>
+Date:   Fri Sep 11 14:56:17 2026 +0700
+
+    feat(input): add button, keypad, and rotary encoder drivers
+    
+    Implement debouncing, single-click/hold logic, matrix scanning, and quadrature decoding.
+
+commit def1ad1787e93e9749625eb85c44cde9664760d5
+Author: Dang-Khoa N. Nguyen <khoadnguyennguyen@gmail.com>
+Date:   Fri Sep 11 14:56:17 2026 +0700
+
+    feat(display): add LCD 20x4 and GLCD 128x64 drivers
+    
+    Implement text and numeric rendering with simulation hardware bypassing.
+
+commit 2666cb89004fde5713adb571544d5938a22e41a1
+Author: Dang-Khoa N. Nguyen <khoadnguyennguyen@gmail.com>
+Date:   Fri Sep 11 14:56:17 2026 +0700
+
+    feat(display): add 7-segment and LED matrix drivers
+    
+    Implement multiplexed scanning and font rendering for 8x8 matrix and 8-digit 7-segment displays.
+
+commit f693d81bc1a35574601c599d27c5479e6d44cec6
+Author: Dang-Khoa N. Nguyen <khoadnguyennguyen@gmail.com>
+Date:   Fri Sep 11 14:56:17 2026 +0700
+
+    feat(peripherals): add 32-LED and actuator controls
+    
+    Implement state management for 32 discrete LEDs, buzzer, relays, and triacs via MBI5026.
+
+commit 1f2a73d1e7994f97764cdedd8b91a257f4720021
+Author: Dang-Khoa N. Nguyen <khoadnguyennguyen@gmail.com>
+Date:   Fri Sep 11 14:56:17 2026 +0700
+
+    feat(driver): add MBI5026 shift register driver
+    
+    Provide SPI-based data shifting for LED, 7-segment, matrix, LCD, GLCD, and relay latches.
+
+commit 3823db2328aaa4767101c14e20623d3d500a5011
+Author: Dang-Khoa N. Nguyen <khoadnguyennguyen@gmail.com>
+Date:   Fri Sep 11 14:56:17 2026 +0700
+
+    feat(core): add timer and counter drivers
+    
+    Implement Timer1/Timer3 interrupts for millis tracking and Timer0 for external pulse counting.
+
+commit 8249246a049a54c28466f9d1811049de42a6aa19
+Author: Dang-Khoa N. Nguyen <khoadnguyennguyen@gmail.com>
+Date:   Fri Sep 11 14:56:17 2026 +0700
+
+    refactor(hal): implement hardware abstraction layer
+    
+    Separate pin definitions for Proteus simulation and physical board. Refactored from Nguyen Dinh Phu legacy codebase.
+
+commit e120a2445eee102c413a7b04acfa224716d3c87b
+Author: Dang-Khoa N. Nguyen <khoadnguyennguyen@gmail.com>
+Date:   Fri Sep 11 14:56:17 2026 +0700
+
+    build: initialize project structure and build system
+    
+    Establish Makefile for xc8 compiler, define target MCU PIC18F6722, and add utility scripts.
